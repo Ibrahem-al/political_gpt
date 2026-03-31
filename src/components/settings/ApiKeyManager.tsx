@@ -5,6 +5,14 @@ import { ApiKeyInput } from "./ApiKeyInput";
 
 const providers = [
   {
+    id: "google" as const,
+    name: "Google Gemini",
+    description:
+      "Your own key for Gemini 2.5 Flash, Flash Lite, and Pro — free tier available from Google AI Studio",
+    placeholder: "AIza...",
+    docsUrl: "https://aistudio.google.com/apikey",
+  },
+  {
     id: "openai" as const,
     name: "OpenAI",
     description:

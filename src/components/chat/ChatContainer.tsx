@@ -13,6 +13,7 @@ import { useApiKeys } from "@/hooks/useApiKeys";
 import {
   FREE_MODELS,
   BYOK_MODELS,
+  ALL_MODELS,
   getModel,
   getProviderKeyName,
 } from "@/lib/providers";
@@ -52,14 +53,14 @@ function ChatContainerInner() {
     }
   }, [rateLimit.isLimited, rateLimitError]);
 
-  // Build available models list
-  const availableModels = [
-    ...FREE_MODELS,
+  // Build available models set (models the user can actually use)
+  const availableModelIds = new Set([
+    ...FREE_MODELS.map((m) => m.id),
     ...BYOK_MODELS.filter((m) => {
       const keyName = getProviderKeyName(m.provider);
       return keyName ? hasKey(keyName as keyof typeof keys) : false;
-    }),
-  ];
+    }).map((m) => m.id),
+  ]);
 
   const modelDef = getModel(selectedModel);
   const providerKeyName = modelDef
@@ -200,7 +201,8 @@ function ChatContainerInner() {
           isLoading={isLoading}
           selectedModel={selectedModel}
           onModelChange={setSelectedModel}
-          availableModels={availableModels}
+          allModels={ALL_MODELS}
+          availableModelIds={availableModelIds}
           needsKey={needsKey}
         />
       </div>

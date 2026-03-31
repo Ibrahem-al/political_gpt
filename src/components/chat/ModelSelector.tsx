@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Lock } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,6 +17,7 @@ interface ModelSelectorProps {
   selectedModel: string;
   onModelChange: (model: string) => void;
   models: ModelDefinition[];
+  availableModelIds: Set<string>;
 }
 
 const categoryLabels: Record<string, string> = {
@@ -58,8 +59,10 @@ export function ModelSelector({
   selectedModel,
   onModelChange,
   models,
+  availableModelIds,
 }: ModelSelectorProps) {
   const current = models.find((m) => m.id === selectedModel) || models[0];
+  const isCurrentLocked = current && !availableModelIds.has(current.id);
   const freeModels = models.filter((m) => m.tier === "free");
   const byokModels = models.filter((m) => m.tier === "byok");
 
@@ -77,7 +80,11 @@ export function ModelSelector({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-[12px] text-muted-foreground hover:text-foreground hover:bg-accent/30 transition-colors focus:outline-none">
-        <div className="h-1.5 w-1.5 rounded-full bg-emerald-500/80" />
+        {isCurrentLocked ? (
+          <Lock className="h-2.5 w-2.5 text-amber-400/80" />
+        ) : (
+          <div className="h-1.5 w-1.5 rounded-full bg-emerald-500/80" />
+        )}
         {current?.name || "Select model"}
         <ChevronDown className="h-3 w-3 opacity-50" />
       </DropdownMenuTrigger>
@@ -96,6 +103,7 @@ export function ModelSelector({
                 key={model.id}
                 model={model}
                 isSelected={model.id === selectedModel}
+                isAvailable={availableModelIds.has(model.id)}
                 onSelect={onModelChange}
               />
             ))}
@@ -107,12 +115,18 @@ export function ModelSelector({
                   <DropdownMenuSeparator className="my-1" />
                   <DropdownMenuLabel className="text-[10px] text-muted-foreground/50 font-medium tracking-wider uppercase px-2 py-1.5">
                     {providerLabels[provider] || provider}
+                    {!providerModels.some((m) => availableModelIds.has(m.id)) && (
+                      <span className="ml-1.5 text-[9px] text-amber-400/60 normal-case tracking-normal">
+                        — needs API key
+                      </span>
+                    )}
                   </DropdownMenuLabel>
                   {providerModels.map((model) => (
                     <ModelItem
                       key={model.id}
                       model={model}
                       isSelected={model.id === selectedModel}
+                      isAvailable={availableModelIds.has(model.id)}
                       onSelect={onModelChange}
                     />
                   ))}
@@ -129,10 +143,12 @@ export function ModelSelector({
 function ModelItem({
   model,
   isSelected,
+  isAvailable,
   onSelect,
 }: {
   model: ModelDefinition;
   isSelected: boolean;
+  isAvailable: boolean;
   onSelect: (id: string) => void;
 }) {
   return (
@@ -140,10 +156,13 @@ function ModelItem({
       onClick={() => onSelect(model.id)}
       className={`flex items-center justify-between cursor-pointer px-2 py-1.5 rounded-md ${
         isSelected ? "bg-accent/50" : ""
-      }`}
+      } ${!isAvailable ? "opacity-50" : ""}`}
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
+          {!isAvailable && (
+            <Lock className="h-2.5 w-2.5 text-amber-400/70 shrink-0" />
+          )}
           <span className="text-[12px] font-medium truncate">
             {model.name}
           </span>
@@ -160,14 +179,21 @@ function ModelItem({
           {model.description}
         </div>
       </div>
-      {model.tier === "free" && (
+      {model.tier === "free" ? (
         <Badge
           variant="outline"
           className="text-[8px] px-1 py-0 h-3.5 border-emerald-500/30 text-emerald-500/80 shrink-0 ml-2"
         >
           free
         </Badge>
-      )}
+      ) : !isAvailable ? (
+        <Badge
+          variant="outline"
+          className="text-[8px] px-1 py-0 h-3.5 border-amber-400/30 text-amber-400/70 shrink-0 ml-2"
+        >
+          key required
+        </Badge>
+      ) : null}
     </DropdownMenuItem>
   );
 }
