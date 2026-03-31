@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find C:UsersibrahOneDriveDocumentsCursorpolitical_gpt -type f -name *.json -o -name *.js -o -name *.ts -o -name *.tsx -o -name *.md -o -name .*config* -o -name .env*)",
+      "Bash(ls:*)",
+      "WebFetch(domain:ui-ux-pro-max-skill.nextlevelbuilder.io)",
+      "WebFetch(domain:openrouter.ai)",
+      "WebFetch(domain:ai.google.dev)",
+      "WebFetch(domain:console.groq.com)",
+      "WebFetch(domain:sdk.vercel.ai)",
+      "WebFetch(domain:ai-sdk.dev)",
+      "Bash(npx uipro-cli@latest init)",
+      "Bash(npm -v)",
+      "Bash(npx uipro-cli@latest init --target claude)",
+      "Bash(npx uipro-cli@latest init --help)",
+      "Bash(npx uipro-cli@latest init -a claude)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --turbopack)",
+      "Bash(mkdir -p /tmp/political_gpt_backup)",
+      "Bash(cp -r research research_notes_ai_regulation_strategies.md /tmp/political_gpt_backup/)",
+      "Bash(rm -rf research research_notes_ai_regulation_strategies.md)",
+      "Bash(yes \"\")"
+    ]
+  }
+}
