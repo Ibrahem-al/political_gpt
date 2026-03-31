@@ -18,7 +18,10 @@
       "Bash(mkdir -p /tmp/political_gpt_backup)",
       "Bash(cp -r research research_notes_ai_regulation_strategies.md /tmp/political_gpt_backup/)",
       "Bash(rm -rf research research_notes_ai_regulation_strategies.md)",
-      "Bash(yes \"\")"
+      "Bash(yes \"\")",
+      "Bash(cp -r /tmp/political_gpt_backup/research .)",
+      "Bash(cp /tmp/political_gpt_backup/research_notes_ai_regulation_strategies.md .)",
+      "Bash(npx shadcn@latest init -d)"
     ]
   }
 }
