@@ -1,0 +1,138 @@
+# Design System
+
+**File:** `src/app/globals.css`
+
+## Design Philosophy
+
+"Intelligence briefing" aesthetic — Bloomberg Terminal meets high-end political journal. Dark, authoritative, professional. Not partisan.
+
+## Color Palette (oklch)
+
+All colors use oklch color space for perceptual uniformity.
+
+### Core Colors
+
+| Token | Light (`:root`) | Dark (`.dark`) | Usage |
+|---|---|---|---|
+| `--background` | `oklch(0.07 0.015 260)` | Same | Page background — very dark navy |
+| `--foreground` | `oklch(0.93 0.01 260)` | Same | Primary text — off-white with slight blue |
+| `--card` | `oklch(0.12 0.02 260)` | Same | Card backgrounds — slightly lighter than bg |
+| `--primary` | `oklch(0.65 0.2 265)` | Same | **Electric indigo** — the signature accent |
+| `--primary-foreground` | `oklch(0.98 0.005 260)` | Same | Text on primary buttons |
+| `--secondary` | `oklch(0.16 0.025 260)` | Same | Secondary surfaces |
+| `--muted` | `oklch(0.16 0.02 260)` | Same | Muted backgrounds |
+| `--muted-foreground` | `oklch(0.6 0.03 260)` | Same | Secondary text |
+| `--accent` | `oklch(0.22 0.035 260)` | Same | Hover states, subtle highlights |
+| `--border` | `oklch(0.22 0.03 260)` | Same | Borders — very subtle |
+| `--input` | `oklch(0.18 0.025 260)` | Same | Input backgrounds |
+| `--destructive` | `oklch(0.6 0.2 25)` | Same | Error states — warm red |
+
+**Note:** Light and dark themes are identical — the app is dark-only. Both `:root` and `.dark` have the same values. The `<html>` element has `class="dark"`.
+
+### Semantic Colors Used in Components
+
+| Color | Usage |
+|---|---|
+| `text-primary` | Accent text, active states, icons |
+| `bg-primary/15` | Subtle primary backgrounds (badges, avatar bg) |
+| `border-primary/20` | Subtle primary borders |
+| `text-muted-foreground` | Secondary text, labels |
+| `text-muted-foreground/60` | Tertiary text, descriptions |
+| `text-muted-foreground/30` | Quaternary text, disclaimers |
+| `bg-accent/50` | Hover state backgrounds |
+| `text-emerald-500` | "Free" badges, success indicators, active model dot |
+| `text-amber-400` | "Add API key" warnings |
+| `text-amber-500` | Flagship category badges |
+| `text-purple-500` | Reasoning category badges |
+| `text-sky-500` | Budget category badges |
+| `text-orange-500` | Open-source category badges |
+
+## Typography
+
+### Fonts
+
+| Variable | Font | Weight | Usage |
+|---|---|---|---|
+| `--font-sans` (Outfit) | Outfit | 300-700 | Body text, UI labels, everything default |
+| `--font-display` (Instrument Serif) | Instrument Serif | Regular | Headlines, hero text — applied via `font-[family-name:var(--font-display)]` |
+
+### Text Scale (actual sizes used)
+
+| Size | Usage |
+|---|---|
+| `text-[10px]` | Disclaimers, quaternary text |
+| `text-[11px]` | Tiny labels, category headers, copy button |
+| `text-[12px]` | Model selector, message labels, badges |
+| `text-[13px]` | Card text, input text, descriptions |
+| `text-[14px]` | Body text, message content, main labels |
+| `text-[15px]` | Section headings |
+| `text-[16px]` | Page subheadings |
+| `text-base` | Logo text |
+| `text-lg` / `text-xl` | Hero subtitle |
+| `text-2xl` / `text-3xl` | Page headings |
+| `text-5xl` to `text-7xl` | Hero headline (responsive) |
+
+## Custom CSS Utilities
+
+### Background Effects
+
+```css
+.noise-bg        /* Subtle SVG noise texture overlay (opacity 0.4, z-index 1) */
+.mesh-gradient    /* Radial gradient mesh — 3 overlapping gradients in indigo/blue */
+```
+
+### Glass Morphism
+
+```css
+.glass-card {
+  background: oklch(0.12 0.02 260 / 60%);
+  backdrop-filter: blur(16px);
+  border: 1px solid oklch(0.3 0.03 260 / 30%);
+}
+```
+
+Used for: example question cards, feature cards, settings panels, input bar, suggestion cards.
+
+### Glow Effects
+
+```css
+.glow-indigo {
+  box-shadow: 0 0 40px -8px oklch(0.65 0.2 265 / 30%),
+              0 0 80px -16px oklch(0.65 0.2 265 / 15%);
+}
+
+.glow-line {
+  /* Horizontal gradient line — used as section divider */
+  background: linear-gradient(90deg, transparent, indigo, transparent);
+  height: 1px;
+}
+```
+
+### Animations
+
+```css
+.animate-fade-up     /* fade-up: translateY(24px) → 0, opacity 0 → 1, 0.7s */
+.animate-fade-in     /* fade-in: opacity 0 → 1, 0.6s */
+.animate-slide-in-right  /* slide-in-right: translateX(16px) → 0, 0.5s */
+.pulse-dot           /* Pulsing scale + opacity for streaming indicator */
+.cursor-blink        /* Blinking cursor animation */
+.animated-gradient-text  /* Animated gradient background-clip text for hero */
+```
+
+Stagger animations with `style={{ animationDelay: "100ms" }}` etc.
+
+### Scrollbar
+
+Custom thin scrollbar: 6px width, transparent track, dark thumb with hover state.
+
+## Responsive Breakpoints
+
+Standard Tailwind breakpoints used:
+- `sm:` (640px) — side-by-side layouts, show nav labels
+- `md:` (768px) — hero text scaling
+- `lg:` (1024px) — 3-column feature grid
+
+## Border Radius
+
+Base: `--radius: 0.625rem` (10px). Variants auto-generated by shadcn.
+Common pattern: `rounded-xl` for cards/panels, `rounded-2xl` for input bar, `rounded-lg` for buttons/badges, `rounded-full` for pills.
