@@ -4,6 +4,7 @@ import { ChevronDown, Lock } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuLabel,
@@ -95,41 +96,45 @@ export function ModelSelector({
         <ScrollArea className="max-h-[420px]">
           <div className="p-1">
             {/* Free models */}
-            <DropdownMenuLabel className="text-[10px] text-muted-foreground/50 font-medium tracking-wider uppercase px-2 py-1.5">
-              Free Models
-            </DropdownMenuLabel>
-            {freeModels.map((model) => (
-              <ModelItem
-                key={model.id}
-                model={model}
-                isSelected={model.id === selectedModel}
-                isAvailable={availableModelIds.has(model.id)}
-                onSelect={onModelChange}
-              />
-            ))}
+            <DropdownMenuGroup>
+              <DropdownMenuLabel className="text-[10px] text-muted-foreground/50 font-medium tracking-wider uppercase px-2 py-1.5">
+                Free Models
+              </DropdownMenuLabel>
+              {freeModels.map((model) => (
+                <ModelItem
+                  key={model.id}
+                  model={model}
+                  isSelected={model.id === selectedModel}
+                  isAvailable={availableModelIds.has(model.id)}
+                  onSelect={onModelChange}
+                />
+              ))}
+            </DropdownMenuGroup>
 
             {/* BYOK models grouped by provider */}
             {Object.entries(byokByProvider).map(
               ([provider, providerModels]) => (
                 <div key={provider}>
                   <DropdownMenuSeparator className="my-1" />
-                  <DropdownMenuLabel className="text-[10px] text-muted-foreground/50 font-medium tracking-wider uppercase px-2 py-1.5">
-                    {providerLabels[provider] || provider}
-                    {!providerModels.some((m) => availableModelIds.has(m.id)) && (
-                      <span className="ml-1.5 text-[9px] text-amber-400/60 normal-case tracking-normal">
-                        — needs API key
-                      </span>
-                    )}
-                  </DropdownMenuLabel>
-                  {providerModels.map((model) => (
-                    <ModelItem
-                      key={model.id}
-                      model={model}
-                      isSelected={model.id === selectedModel}
-                      isAvailable={availableModelIds.has(model.id)}
-                      onSelect={onModelChange}
-                    />
-                  ))}
+                  <DropdownMenuGroup>
+                    <DropdownMenuLabel className="text-[10px] text-muted-foreground/50 font-medium tracking-wider uppercase px-2 py-1.5">
+                      {providerLabels[provider] || provider}
+                      {!providerModels.some((m) => availableModelIds.has(m.id)) && (
+                        <span className="ml-1.5 text-[9px] text-amber-400/60 normal-case tracking-normal">
+                          — needs API key
+                        </span>
+                      )}
+                    </DropdownMenuLabel>
+                    {providerModels.map((model) => (
+                      <ModelItem
+                        key={model.id}
+                        model={model}
+                        isSelected={model.id === selectedModel}
+                        isAvailable={availableModelIds.has(model.id)}
+                        onSelect={onModelChange}
+                      />
+                    ))}
+                  </DropdownMenuGroup>
                 </div>
               )
             )}
